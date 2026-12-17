@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import cv2
 import numpy as np
 import streamlit as st
@@ -13,7 +15,11 @@ st.caption("Alat percobaan. Model cuaca dilatih dengan data sintetis; hasil bisa
 
 @st.cache_resource
 def muat_model():
-    return YOLO("best.pt")
+    berkas_model = Path(__file__).with_name("best.pt")
+    if not berkas_model.exists():
+        st.error(f"best.pt tidak ada. Unggah ke folder {berkas_model.parent.name} di GitHub.")
+        st.stop()
+    return YOLO(str(berkas_model))
 
 
 @st.cache_resource(show_spinner="Melatih model cuaca (sekali saja)...")
