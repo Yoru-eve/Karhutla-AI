@@ -3,3 +3,6 @@ ultralytics==8.4.244
 opencv-python-headless
 numpy
 pillow
+pandas
+scikit-learn
+joblib
